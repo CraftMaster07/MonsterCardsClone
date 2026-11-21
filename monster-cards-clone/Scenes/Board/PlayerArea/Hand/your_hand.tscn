@@ -6,3 +6,6 @@
 [node name="YourHand" unique_id=2133211725 instance=ExtResource("1_pwkhx")]
 mouse_filter = 2
 script = ExtResource("2_tb5go")
+
+[node name="HBoxContainer" parent="." index="0" unique_id=1112983540]
+theme_override_constants/separation = 14
