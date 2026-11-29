@@ -11,6 +11,7 @@ func _ready():
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	button_down.connect(_on_button_down)
+	button_up.connect(_on_button_up)
 
 
 func _on_mouse_entered():
@@ -31,3 +32,7 @@ func _on_mouse_exited():
 func _on_button_down():
 	scale = Vector2(0.97, 0.97)
 	self_modulate = Color(0.9, 0.9, 0.9)
+
+
+func _on_button_up():
+	_on_mouse_entered()
