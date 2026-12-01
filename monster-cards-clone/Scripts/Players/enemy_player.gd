@@ -5,9 +5,12 @@ extends Player
 signal attacked(player_id: int)
 
 
-func draw_card():
-	if super.draw_card():
+func draw_card() -> bool:
+	var result: bool = super.draw_card()
+	if result:
 		hand.add_card()
+
+	return result
 
 
 func set_attack_button(new_attack_button: Button):
