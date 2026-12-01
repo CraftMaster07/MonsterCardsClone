@@ -32,6 +32,15 @@ join_status_label = NodePath("UI/PlayMenuContainer/JoinStatusLabel")
 select_deck_label = NodePath("UI/PlayMenuContainer/SelectedDeckLabel")
 more_options_label = NodePath("UI/SettingsMenuContainer/MoreOptions/MoreOptionsLabel")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=418453839]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06313861, 0.06716216, 0.091928236, 1)
+
 [node name="UI" type="Control" parent="." unique_id=7129608]
 layout_mode = 1
 anchors_preset = 15
@@ -294,7 +303,6 @@ text = "PLAY"
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4_fffpw")
-theme_override_constants/h_separation = 0
 text = "OPTIONS"
 
 [node name="QuitButton" type="Button" parent="UI/Menu Buttons" unique_id=324794968]
