@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://clievdbpydyi3" path="res://Scripts/Main Menu/hovered_button.gd" id="4_6qq5n"]
 [ext_resource type="PackedScene" uid="uid://cuhxwceyo2um7" path="res://Scenes/SpriteEditor/sprite_editor.tscn" id="6_6qq5n"]
 
-[node name="CardEditor" type="Control" unique_id=947132057 node_paths=PackedStringArray("name_line_edit", "error_label", "editor_card", "health_spin_box", "attack_spin_box", "cost_label", "ability_toggle_button", "effect_label", "target_label", "trigger_label", "effect_dropdown", "target_dropdown", "trigger_dropdown")]
+[node name="CardEditor" type="Control" unique_id=947132057 node_paths=PackedStringArray("name_line_edit", "error_label", "editor_card", "health_spin_box", "attack_spin_box", "cost_label", "ability_toggle_button", "effect_label", "target_label", "trigger_label", "effect_dropdown", "target_dropdown", "trigger_dropdown", "sprite_editor")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +28,18 @@ trigger_label = NodePath("GridContainer/TriggerLabel")
 effect_dropdown = NodePath("GridContainer/EffectOptionButton")
 target_dropdown = NodePath("GridContainer/TargetOptionButton")
 trigger_dropdown = NodePath("GridContainer/TriggerOptionButton")
+sprite_editor = NodePath("SpriteEditor")
+
+[node name="SpriteEditorButton" type="TextureButton" parent="." unique_id=1473915221]
+layout_mode = 0
+offset_left = 777.0
+offset_top = 242.0
+offset_right = 961.0
+offset_bottom = 389.0
+texture_normal = ExtResource("3_otiny")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_6qq5n")
 
 [node name="EditorCard" parent="." unique_id=235285323 instance=ExtResource("3_qpjfk")]
 layout_mode = 1
@@ -52,7 +64,7 @@ anchor_left = 0.2
 anchor_top = 0.4
 anchor_right = 0.37
 anchor_bottom = 0.4
-offset_right = -8.840027
+offset_right = 180.20001
 offset_bottom = 121.0
 theme_override_constants/h_separation = 10
 columns = 2
@@ -132,6 +144,7 @@ anchors_preset = -1
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
+offset_top = -51.0
 offset_right = 100.0
 offset_bottom = -20.0
 grow_vertical = 0
@@ -172,6 +185,10 @@ anchor_left = 0.5
 anchor_top = 0.752
 anchor_right = 0.5
 anchor_bottom = 0.752
+offset_left = -60.5
+offset_top = -15.5
+offset_right = 60.5
+offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 31
@@ -191,35 +208,29 @@ visible = false
 layout_mode = 1
 anchor_top = 0.241
 anchor_bottom = 0.241
+offset_left = -52.0
+offset_right = 52.0
+offset_bottom = 23.0
 text = "Enter a name"
 
-[node name="SerializeButton" type="Button" parent="." unique_id=1838081016]
+[node name="SpriteEditor" parent="." unique_id=2103006352 instance=ExtResource("6_6qq5n")]
+visible = false
+top_level = true
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="SpriteEditor" unique_id=578207552]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -298.0
-offset_top = -194.0
-offset_right = -195.0
-offset_bottom = -163.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Serialize"
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8089983, 0.8089983, 0.8089982, 0.6666667)
 
-[node name="Label" type="Label" parent="SerializeButton" unique_id=319213798]
-layout_mode = 0
-offset_left = -17.0
-offset_top = -87.0
-offset_right = 118.0
-offset_bottom = -12.0
-text = "TESTING BUTTON
-||
-V"
-horizontal_alignment = 1
-vertical_alignment = 1
-
+[connection signal="pressed" from="SpriteEditorButton" to="." method="_on_sprite_editor_button_pressed"]
 [connection signal="value_changed" from="GridContainer/AttackSpinBox" to="." method="_on_attack_spin_box_value_changed"]
 [connection signal="value_changed" from="GridContainer/HealthSpinBox" to="." method="_on_health_spin_box_value_changed"]
 [connection signal="toggled" from="GridContainer/AbilityToggleButton" to="." method="_on_ability_toggle_button_toggled"]
@@ -231,4 +242,4 @@ vertical_alignment = 1
 [connection signal="pressed" from="OpenFolderButton" to="." method="_on_open_folder_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="SerializeButton" to="." method="_on_serialize_button_pressed"]
+[connection signal="leave" from="SpriteEditor" to="." method="_on_sprite_editor_leave"]

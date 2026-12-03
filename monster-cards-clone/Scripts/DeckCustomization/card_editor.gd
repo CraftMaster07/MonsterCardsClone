@@ -25,6 +25,8 @@ enum RAIRTY {
 @export var target_dropdown: OptionButton
 @export var trigger_dropdown: OptionButton
 
+@export var sprite_editor: SpriteEditor
+
 var _current_effects: Array = []
 var _current_targets: Array = []
 var _current_triggers: Array = []
@@ -333,3 +335,11 @@ func get_index_from_value(value: Variant, array: Array, should_compare_ids: bool
 func _on_serialize_button_pressed() -> void:
 	var serialized = editor_card.serialize()
 	print(serialized)
+
+
+func _on_sprite_editor_button_pressed() -> void:
+	sprite_editor.visible = true
+
+
+func _on_sprite_editor_leave() -> void:
+	sprite_editor.visible = false
