@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://duopjfpegcsvr"]
 
-[ext_resource type="Texture2D" uid="uid://bt8gqgpr8gp5" path="res://Assets/Sprites/cardback.png" id="1_vch02"]
+[ext_resource type="Texture2D" uid="uid://bt8gqgpr8gp5" path="res://Assets/Sprites/BaseCard/cardback.png" id="1_vch02"]
+
 
 [node name="DeckCard" type="PanelContainer" unique_id=1221809532]
 offset_right = 60.0

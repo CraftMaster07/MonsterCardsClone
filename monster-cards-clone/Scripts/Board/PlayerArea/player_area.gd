@@ -1,11 +1,11 @@
 class_name PlayerArea
 extends Control
 
-@onready var field: Field = $Field
-@onready var deck: Deck = $Deck
-@onready var hand: Hand = $Hand
-@onready var health_icon: StatIcon = $HealthIcon
-@onready var mana_icon: StatIcon = $ManaIcon
+@export var field: Field
+@export var deck: Deck
+@export var hand: Hand
+@export var health_icon: StatIcon
+@export var mana_icon: StatIcon
 
 
 func get_field() -> Field:

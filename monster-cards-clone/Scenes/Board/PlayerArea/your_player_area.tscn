@@ -7,26 +7,69 @@
 [ext_resource type="PackedScene" uid="uid://dhglc6iuiupwr" path="res://Scenes/Board/stat_icon.tscn" id="5_07jcd"]
 [ext_resource type="Texture2D" uid="uid://f38y60f1hbws" path="res://Assets/Sprites/icon_sheet.png" id="6_436ew"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s30qp"]
-atlas = ExtResource("6_436ew")
-region = Rect2(16, 0, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pyhd"]
 atlas = ExtResource("6_436ew")
 region = Rect2(32, 0, 16, 16)
 
-[node name="YourPlayerArea" type="Control" unique_id=1640011511]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s30qp"]
+atlas = ExtResource("6_436ew")
+region = Rect2(16, 0, 16, 16)
+
+[node name="YourPlayerArea" type="Control" unique_id=1640011511 node_paths=PackedStringArray("field", "deck", "hand", "health_icon", "mana_icon")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_cth6i")
+field = NodePath("VBoxContainer/Field")
+deck = NodePath("Deck")
+hand = NodePath("Hand")
+health_icon = NodePath("VBoxContainer/MarginContainer/HBoxContainer/HealthIcon")
+mana_icon = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ManaIcon")
 
-[node name="Field" parent="." unique_id=497800204 instance=ExtResource("1_0sjld")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=176702877]
 layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -47.0
+offset_right = 105.0
+offset_bottom = 47.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Field" parent="VBoxContainer" unique_id=497800204 instance=ExtResource("1_0sjld")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1568184083]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=556336950]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ManaIcon" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1678946089 instance=ExtResource("5_07jcd")]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+default_texture = SubResource("AtlasTexture_6pyhd")
+
+[node name="HealthIcon" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1099063150 instance=ExtResource("5_07jcd")]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+default_texture = SubResource("AtlasTexture_s30qp")
 
 [node name="Deck" parent="." unique_id=1804813508 instance=ExtResource("2_6lo4n")]
 layout_mode = 1
-offset_left = 135.0
-offset_right = 195.0
+offset_left = 130.0
+offset_top = -90.0
+offset_right = 190.0
+offset_bottom = 0.0
 
 [node name="Hand" parent="." unique_id=2133211725 instance=ExtResource("4_ejj2a")]
 layout_mode = 1
@@ -39,29 +82,3 @@ offset_top = 160.0
 offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="HealthIcon" parent="." unique_id=1099063150 instance=ExtResource("5_07jcd")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 180.0
-offset_top = 60.0
-offset_right = 180.0
-offset_bottom = 60.0
-default_texture = SubResource("AtlasTexture_s30qp")
-
-[node name="ManaIcon" parent="." unique_id=1678946089 instance=ExtResource("5_07jcd")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 150.0
-offset_top = 60.0
-offset_right = 150.0
-offset_bottom = 60.0
-default_texture = SubResource("AtlasTexture_6pyhd")
