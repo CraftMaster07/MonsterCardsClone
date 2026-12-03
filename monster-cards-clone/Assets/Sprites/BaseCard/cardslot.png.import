@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs0qyxtnduynd"
-path="res://.godot/imported/sprite_editor_button.png-6280e59227cdeecbfa4e4d585344db33.ctex"
+uid="uid://cytxqaqfo4gqk"
+path="res://.godot/imported/cardslot.png-b359f6d5a6ef9696a35e13298aa500a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/sprite_editor_button.png"
-dest_files=["res://.godot/imported/sprite_editor_button.png-6280e59227cdeecbfa4e4d585344db33.ctex"]
+source_file="res://Assets/Sprites/BaseCard/cardslot.png"
+dest_files=["res://.godot/imported/cardslot.png-b359f6d5a6ef9696a35e13298aa500a9.ctex"]
 
 [params]
 

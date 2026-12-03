@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dvuwnpix1o7ux"]
 
 [ext_resource type="Script" uid="uid://dimbgeovrc2dj" path="res://Scripts/SpriteEditor/card_image.gd" id="1_8c1jh"]
-[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/card_background.png" id="1_pyv1n"]
+[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/BaseCard/card_background.png" id="1_pyv1n"]
+
 
 [node name="CardImage" type="TextureButton" unique_id=2016520900 node_paths=PackedStringArray("_lines")]
 offset_right = 60.0

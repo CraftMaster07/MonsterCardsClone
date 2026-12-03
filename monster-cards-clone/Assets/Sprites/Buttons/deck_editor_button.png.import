@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcx5502o88s74"
-path="res://.godot/imported/deck_editor_button.png-9bf1fc1d84cfebf86ada2c34621546d1.ctex"
+path="res://.godot/imported/deck_editor_button.png-11f91fb894c4aebda9d097fd811ead09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/deck_editor_button.png"
-dest_files=["res://.godot/imported/deck_editor_button.png-9bf1fc1d84cfebf86ada2c34621546d1.ctex"]
+source_file="res://Assets/Sprites/Buttons/deck_editor_button.png"
+dest_files=["res://.godot/imported/deck_editor_button.png-11f91fb894c4aebda9d097fd811ead09.ctex"]
 
 [params]
 

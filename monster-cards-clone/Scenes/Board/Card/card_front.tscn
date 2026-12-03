@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://f2a4ylwdbwtx" path="res://Assets/Styles/main_theme.tres" id="1_sgpad"]
 [ext_resource type="Texture2D" uid="uid://f38y60f1hbws" path="res://Assets/Sprites/icon_sheet.png" id="2_3ak4q"]
-[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/card_background.png" id="2_7pb2a"]
+[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/BaseCard/card_background.png" id="2_7pb2a"]
 [ext_resource type="Script" uid="uid://dbmogwg2kqhsg" path="res://Scripts/Board/Card/card_front.gd" id="2_uemhk"]
 [ext_resource type="Texture2D" uid="uid://ddiv1pqf0nodo" path="res://Assets/Sprites/Borders/epic_border.png" id="4_7pb2a"]
 

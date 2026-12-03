@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://blxiftvkebhn5" path="res://Scripts/Board/Card/card_details.gd" id="1_xyeya"]
 [ext_resource type="Theme" uid="uid://f2a4ylwdbwtx" path="res://Assets/Styles/main_theme.tres" id="3_jo0ih"]
 [ext_resource type="FontFile" uid="uid://b13kiadbfhetg" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="4_ntc3j"]
-[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/card_background.png" id="5_dmli3"]
+[ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/BaseCard/card_background.png" id="5_dmli3"]
+
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18hjt"]
 content_margin_left = 5.0

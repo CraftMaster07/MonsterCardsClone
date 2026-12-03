@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cytxqaqfo4gqk"
-path="res://.godot/imported/cardslot.png-cb5e3c7774e14c99ffe8fdddc21922f5.ctex"
+uid="uid://c0h7n7l8mahps"
+path="res://.godot/imported/card_background.png-78b4334f8269010ef5288219ef68f904.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/cardslot.png"
-dest_files=["res://.godot/imported/cardslot.png-cb5e3c7774e14c99ffe8fdddc21922f5.ctex"]
+source_file="res://Assets/Sprites/BaseCard/card_background.png"
+dest_files=["res://.godot/imported/card_background.png-78b4334f8269010ef5288219ef68f904.ctex"]
 
 [params]
 

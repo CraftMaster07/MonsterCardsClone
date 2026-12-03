@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dvlfw6d4f8dyf" path="res://Scripts/DeckCustomization/card_editor.gd" id="1_guviw"]
 [ext_resource type="PackedScene" uid="uid://bff2unulh83ot" path="res://Scenes/Main Menu/error_label.tscn" id="3_jtewc"]
+[ext_resource type="Texture2D" uid="uid://bs0qyxtnduynd" path="res://Assets/Sprites/Buttons/sprite_editor_button.png" id="3_otiny"]
 [ext_resource type="PackedScene" uid="uid://ca5l6o5hh7sgi" path="res://Scenes/DeckCustomization/editor_card.tscn" id="3_qpjfk"]
+[ext_resource type="Script" uid="uid://clievdbpydyi3" path="res://Scripts/Main Menu/hovered_button.gd" id="4_6qq5n"]
+[ext_resource type="PackedScene" uid="uid://cuhxwceyo2um7" path="res://Scenes/SpriteEditor/sprite_editor.tscn" id="6_6qq5n"]
 
 [node name="CardEditor" type="Control" unique_id=947132057 node_paths=PackedStringArray("name_line_edit", "error_label", "editor_card", "health_spin_box", "attack_spin_box", "cost_label", "ability_toggle_button", "effect_label", "target_label", "trigger_label", "effect_dropdown", "target_dropdown", "trigger_dropdown")]
 layout_mode = 3
