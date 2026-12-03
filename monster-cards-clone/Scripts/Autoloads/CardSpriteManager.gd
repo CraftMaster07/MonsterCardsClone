@@ -80,20 +80,17 @@ static func save_baked_sprite(sprite_hash: String, image: Image):
         push_error("Failed to save image at: ", file_path, " Error code: ", err)
 
 
-static func _bake(data: Dictionary, size: Vector2i) -> Image:
-    """
-    Usage:
-    var texture = await CardSpriteManager.bake(card_file.sprite, Vector2i(300, 420))
-    $Sprite2D.texture = texture
-    """
-    # 1. SubViewport to render into
+static func _bake(data: Dictionary, size: Vector2i, scale: int = 4) -> Image:
     var viewport := SubViewport.new()
-    viewport.size = size
+    viewport.size = size * scale
     viewport.transparent_bg = true
     viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
  
     # 2. Node2D root for the deserialized strokes
+    viewport.msaa_2d = Viewport.MSAA_8X  # smooths edges of lines
+
     var lines_root := Node2D.new()
+    lines_root.scale = Vector2(scale, scale)
     viewport.add_child(lines_root)
  
     # 3. Deserialize straight into it — SaveLoad stores raw pixel coords so
@@ -108,14 +105,12 @@ static func _bake(data: Dictionary, size: Vector2i) -> Image:
  
     # 6. Grab the image and wrap it
     var image := viewport.get_texture().get_image()
+    viewport.queue_free()
+
     if image == null or image.is_empty():
         push_error("CardBaker: viewport rendered an empty image")
-        viewport.queue_free()
         return null
- 
-    # 7. Clean up
-    viewport.queue_free()
-    
+
     return image
 
 

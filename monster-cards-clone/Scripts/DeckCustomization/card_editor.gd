@@ -1,7 +1,12 @@
 class_name CardEditor
 extends Control
 
-signal leave()
+enum RAIRTY {
+	COMMON,
+	RARE,
+	EPIC,
+	LEGENDARY,
+}
 
 @export var name_line_edit: LineEdit
 @export var error_label: Label
@@ -26,6 +31,8 @@ var _current_triggers: Array = []
 
 var last_target: int = -1
 var last_trigger: Trigger = null
+
+signal leave()
 
 
 func _ready() -> void:
@@ -67,6 +74,25 @@ static func calculate_cost(health: float, attack: float, trigger_mult: float = 0
 	# PvZ Heroes usually caps at 10+ mana, and 1/1s cost 1.
 	var final_cost = round(total_raw_cost)
 	return int(clamp(final_cost, MIN_MANA_COST, MAX_MANA_COST))
+
+
+static func calculate_rairty(cost: int, has_ability: bool) -> RAIRTY:
+	var rairty: RAIRTY = RAIRTY.COMMON
+
+	if cost <= 2:
+		pass
+	elif cost <= 4:
+		rairty = RAIRTY.RARE
+	elif cost <= 7:
+		rairty = RAIRTY.EPIC
+	else:
+		rairty = RAIRTY.LEGENDARY
+	
+	if has_ability and rairty != RAIRTY.LEGENDARY:
+		# rairty becomes the next rairty if there is an ability
+		rairty = int(rairty) + 1 as RAIRTY
+	
+	return rairty
 
 
 func _on_back_button_pressed() -> void:
@@ -151,6 +177,11 @@ func update_cost():
 	var new_cost: int = calculate_cost(health_spin_box.value, attack_spin_box.value, editor_card.get_trigger_multiplier(), editor_card.get_effect_multiplier(), editor_card.get_target_multiplier())
 	cost_label.text = " " + str(new_cost)
 	editor_card.set_cost(new_cost)
+	update_rairty()
+
+
+func update_rairty():
+	editor_card.set_rairty(calculate_rairty(cost_label.text.to_int(), editor_card.has_ability()))
 
 
 func fill_options():

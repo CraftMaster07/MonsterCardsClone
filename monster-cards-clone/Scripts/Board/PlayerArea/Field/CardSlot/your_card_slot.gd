@@ -19,9 +19,10 @@ func untake():
 	slot_area.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-func exorcise():
-	super.exorcise()
+func exorcise() -> bool:
+	var result: bool = super.exorcise()
 	untake()
+	return result
 
 
 func deserialize(serialized_slot: Dictionary):

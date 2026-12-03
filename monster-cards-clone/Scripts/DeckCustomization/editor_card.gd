@@ -70,6 +70,7 @@ func update_display():
 	set_display_health(card_file.health)
 	set_display_attack(card_file.attack)
 	set_display_cost(card_file.cost)
+	set_rairty(CardEditor.calculate_rairty(card_file.cost, card_file.has_ability()))
 
 	set_display_ability_signature()
 	set_display_sprite(card_file.get_serialized_sprite())
@@ -160,3 +161,6 @@ func _on_card_front_gui_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			print(card_file.lightweight_serialize())
 			
+
+func set_rairty(rairty: CardEditor.RAIRTY) -> void:
+	card_front.set_rairty(rairty)

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://f38y60f1hbws" path="res://Assets/Sprites/icon_sheet.png" id="2_3ak4q"]
 [ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/card_background.png" id="2_7pb2a"]
 [ext_resource type="Script" uid="uid://dbmogwg2kqhsg" path="res://Scripts/Board/Card/card_front.gd" id="2_uemhk"]
+[ext_resource type="Texture2D" uid="uid://ddiv1pqf0nodo" path="res://Assets/Sprites/Borders/epic_border.png" id="4_7pb2a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bnspj"]
 atlas = ExtResource("2_3ak4q")
@@ -17,7 +18,7 @@ region = Rect2(0, 0, 16, 16)
 atlas = ExtResource("2_3ak4q")
 region = Rect2(32, 0, 16, 16)
 
-[node name="CardFront" type="TextureButton" unique_id=20270715 node_paths=PackedStringArray("name_label", "health_label", "attack_label", "cost_label", "ability_signature_label", "sprite_rect")]
+[node name="CardFront" type="TextureButton" unique_id=20270715 node_paths=PackedStringArray("name_label", "health_label", "attack_label", "cost_label", "ability_signature_label", "sprite_rect", "rairty_rect")]
 custom_minimum_size = Vector2(60, 90)
 offset_right = 60.0
 offset_bottom = 90.0
@@ -34,15 +35,38 @@ health_label = NodePath("healthTexture/healthDisplay")
 attack_label = NodePath("attackTexture/attackDisplay")
 cost_label = NodePath("costTexture/costDisplay")
 ability_signature_label = NodePath("abilitySignature")
-sprite_rect = NodePath("SpriteRect")
+sprite_rect = NodePath("CenterContainer/SpriteRect")
+rairty_rect = NodePath("FrameRect")
 
-[node name="SpriteRect" type="TextureRect" parent="." unique_id=1481595098]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=374870384]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="SpriteRect" type="TextureRect" parent="CenterContainer" unique_id=1481595098]
+texture_filter = 4
+custom_minimum_size = Vector2(60, 90)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FrameRect" type="TextureRect" parent="." unique_id=687647416]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_7pb2a")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1672797238]
 layout_mode = 1
@@ -63,10 +87,10 @@ horizontal_alignment = 1
 [node name="healthTexture" type="TextureRect" parent="." unique_id=319546632]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 0
-offset_left = 45.0
-offset_top = 74.0
-offset_right = 65.000015
-offset_bottom = 94.000015
+offset_left = 47.0
+offset_top = 76.0
+offset_right = 67.000015
+offset_bottom = 96.000015
 texture = SubResource("AtlasTexture_bnspj")
 
 [node name="healthDisplay" type="RichTextLabel" parent="healthTexture" unique_id=1318816426]
@@ -74,6 +98,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -88,10 +114,10 @@ vertical_alignment = 1
 [node name="attackTexture" type="TextureRect" parent="." unique_id=553737098]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 0
-offset_left = -5.0
-offset_top = 74.0
-offset_right = 15.0
-offset_bottom = 94.0
+offset_left = -7.0
+offset_top = 76.0
+offset_right = 13.0
+offset_bottom = 96.0
 texture = SubResource("AtlasTexture_e6po8")
 
 [node name="attackDisplay" type="RichTextLabel" parent="attackTexture" unique_id=1901505823]
@@ -99,6 +125,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -137,16 +165,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="abilitySignature" type="RichTextLabel" parent="." unique_id=2031986730]
-visible = false
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -8.0
-offset_top = -9.0
-offset_right = 8.0
-offset_bottom = 7.0
+offset_left = -7.0
+offset_top = -10.0
+offset_right = 9.0
+offset_bottom = 6.0
 grow_horizontal = 0
 mouse_filter = 1
 theme_override_colors/default_color = Color(1.4249349, 1.6466781, 8.821754e-06, 1)

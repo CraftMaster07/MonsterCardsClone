@@ -9,12 +9,23 @@ extends TextureButton
 @export var ability_signature_label: RichTextLabel
 
 @export var sprite_rect: TextureRect
+@export var rairty_rect: TextureRect
+
+const RAIRTY = CardEditor.RAIRTY
 
 var initial_health: int = -1
 var initial_attack: int = -1
 var initial_cost: int = -1
 
 var saved_sprite_hash: String = ""
+var rairty: RAIRTY
+
+var rairties_to_asset: Dictionary = {
+	RAIRTY.COMMON: preload("res://Assets/Sprites/Borders/common_border.png"),
+	RAIRTY.RARE: preload("res://Assets/Sprites/Borders/rare_border.png"),
+	RAIRTY.EPIC: preload("res://Assets/Sprites/Borders/epic_border.png"),
+	RAIRTY.LEGENDARY: preload("res://Assets/Sprites/Borders/legendary_border.png"),
+}
 
 signal missing_sprite(sprite_hash: String, callback: Callable)
 
@@ -25,6 +36,7 @@ func set_initial_values(card_data: CardData) -> void:
 	set_initial_attack(card_data.attack)
 	set_initial_cost(card_data.cost)
 	update_labels(card_data)
+	set_rairty(CardEditor.calculate_rairty(card_data.cost, card_data.has_ability()))
 
 	var card_data_sprite_hash = card_data.get_sprite_hash()
 	update_sprite(card_data_sprite_hash)
@@ -94,7 +106,7 @@ func update_sprite(sprite_hash: String) -> void:
 
 
 func force_update_sprite(sprite_hash: String = saved_sprite_hash):
-	var new_sprite = await CardSpriteManager.get_sprite(sprite_hash)
+	var new_sprite: ImageTexture = await CardSpriteManager.get_sprite(sprite_hash)
 
 	if not new_sprite:
 		missing_sprite.emit(sprite_hash, force_update_sprite)
@@ -104,3 +116,12 @@ func force_update_sprite(sprite_hash: String = saved_sprite_hash):
 	saved_sprite_hash = sprite_hash
 	
 	sprite_rect.texture = new_sprite
+
+
+func set_rairty(new_rairty: RAIRTY) -> void:
+	rairty = new_rairty
+	update_frame()
+
+
+func update_frame():
+	rairty_rect.texture = rairties_to_asset[rairty]

@@ -84,7 +84,7 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 9
+theme_override_constants/separation = 14
 alignment = 1
 script = ExtResource("4_64y0t")
 card_container_scene = ExtResource("3_pb3bh")
@@ -136,7 +136,7 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 9
+theme_override_constants/separation = 14
 alignment = 1
 script = ExtResource("2_seenq")
 
