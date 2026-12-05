@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cjn63si50nhet" path="res://Assets/icon.svg" id="4_cp8jt"]
 [ext_resource type="PackedScene" uid="uid://c1qkabu180wpv" path="res://Scenes/Players/enemy_player.tscn" id="4_gti8d"]
 [ext_resource type="PackedScene" uid="uid://if4366cpnfs0" path="res://Scenes/Board/PlayerArea/enemy_player_area.tscn" id="6_a1ark"]
+[ext_resource type="Texture2D" uid="uid://col4jt1eucebm" path="res://Assets/Sprites/wood_tile-2x.png" id="6_cv4jv"]
 [ext_resource type="Script" uid="uid://hvpfm3s0svah" path="res://Scripts/Board/Utils/animated_rotation.gd" id="6_s2gku"]
 [ext_resource type="PackedScene" uid="uid://bmbkajbu0quju" path="res://Scenes/Board/PlayerArea/your_player_area.tscn" id="7_rt3kt"]
 [ext_resource type="Script" uid="uid://b5m01jmgufvky" path="res://Scripts/Board/Utils/object_pivot.gd" id="9_a1ark"]
@@ -15,7 +16,6 @@
 [ext_resource type="Shader" uid="uid://deehempu7y5tt" path="res://Assets/Shaders/table_circle.gdshader" id="11_cv4jv"]
 [ext_resource type="AudioStream" uid="uid://rc71aygfcedk" path="res://Assets/Audio/Sounds/sfx_place.mp3" id="11_gti8d"]
 [ext_resource type="AudioStream" uid="uid://02oc0voj62j3" path="res://Assets/Audio/Sounds/sfx_select.mp3" id="12_brcfe"]
-[ext_resource type="Texture2D" uid="uid://b8h0wqaifpkcn" path="res://Assets/Sprites/wood_tile.png" id="12_wvqeh"]
 [ext_resource type="FontFile" uid="uid://b13kiadbfhetg" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="12_xqaal"]
 [ext_resource type="AudioStream" uid="uid://ch7jr0gor48sm" path="res://Assets/Audio/Sounds/sfx_deselect.mp3" id="13_csi2d"]
 [ext_resource type="AudioStream" uid="uid://b8rn0abqnjh57" path="res://Assets/Audio/Sounds/sfx_spin.mp3" id="15_s2gku"]
@@ -103,7 +103,7 @@ offset_right = 32.0
 offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("12_wvqeh")
+texture = ExtResource("6_cv4jv")
 stretch_mode = 1
 
 [node name="PlayerAreaSpawnerPivot" type="Control" parent="Table" unique_id=525479343 node_paths=PackedStringArray("player_area_spawner")]
