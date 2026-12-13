@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c6kdc1gxvosmb"]
+[gd_scene format=3 uid="uid://c6kdc1gxvosmb"]
 
 [ext_resource type="Script" uid="uid://ch4swey81bwjq" path="res://Scripts/Main Menu/waiting_room_player_name.gd" id="1_bebmg"]
 
-[node name="WaitingRoomPlayer" type="Control"]
+[node name="WaitingRoomPlayer" type="Control" unique_id=408999324]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 3
 anchors_preset = 15
@@ -13,7 +13,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 script = ExtResource("1_bebmg")
 
-[node name="Color" type="ColorRect" parent="."]
+[node name="Color" type="ColorRect" parent="." unique_id=1192779166]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -27,7 +27,7 @@ offset_bottom = 21.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Name" type="Label" parent="."]
+[node name="Name" type="Label" parent="." unique_id=93928275]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

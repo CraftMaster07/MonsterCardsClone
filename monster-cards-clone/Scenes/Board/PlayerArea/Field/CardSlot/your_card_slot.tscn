@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://ct317gmjddic1" path="res://Scenes/Board/PlayerArea/Field/CardSlot/card_slot.tscn" id="1_wf40b"]
 [ext_resource type="Script" uid="uid://bm1n8bs1aa01n" path="res://Scripts/Board/PlayerArea/Field/CardSlot/slot_area.gd" id="3_jq1mv"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pfv1y"]
 size = Vector2(60, 90)
 
