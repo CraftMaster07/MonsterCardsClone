@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://ca5l6o5hh7sgi" path="res://Scenes/DeckCustomization/editor_card.tscn" id="3_qpjfk"]
 [ext_resource type="Script" uid="uid://clievdbpydyi3" path="res://Scripts/Main Menu/hovered_button.gd" id="4_6qq5n"]
 [ext_resource type="PackedScene" uid="uid://cuhxwceyo2um7" path="res://Scenes/SpriteEditor/sprite_editor.tscn" id="6_6qq5n"]
+[ext_resource type="PackedScene" uid="uid://wdy1hg7v5jk8" path="res://Scenes/DeckCustomization/unsaved_changes_notification.tscn" id="7_4y2q0"]
 
-[node name="CardEditor" type="Control" unique_id=947132057 node_paths=PackedStringArray("name_line_edit", "error_label", "editor_card", "health_spin_box", "attack_spin_box", "cost_label", "ability_toggle_button", "effect_label", "target_label", "trigger_label", "effect_dropdown", "target_dropdown", "trigger_dropdown", "sprite_editor")]
+[node name="CardEditor" type="Control" unique_id=947132057 node_paths=PackedStringArray("name_line_edit", "error_label", "editor_card", "health_spin_box", "attack_spin_box", "cost_label", "ability_toggle_button", "effect_label", "target_label", "trigger_label", "effect_dropdown", "target_dropdown", "trigger_dropdown", "sprite_editor", "unsaved_changes_notification")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,9 +30,10 @@ effect_dropdown = NodePath("GridContainer/EffectOptionButton")
 target_dropdown = NodePath("GridContainer/TargetOptionButton")
 trigger_dropdown = NodePath("GridContainer/TriggerOptionButton")
 sprite_editor = NodePath("SpriteEditor")
+unsaved_changes_notification = NodePath("UnsavedChangesNotification")
 
 [node name="SpriteEditorButton" type="TextureButton" parent="." unique_id=1473915221]
-layout_mode = 0
+layout_mode = 1
 offset_left = 777.0
 offset_top = 242.0
 offset_right = 961.0
@@ -230,6 +232,8 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.8089983, 0.8089983, 0.8089982, 0.6666667)
 
+[node name="UnsavedChangesNotification" parent="." unique_id=2049037223 instance=ExtResource("7_4y2q0")]
+
 [connection signal="pressed" from="SpriteEditorButton" to="." method="_on_sprite_editor_button_pressed"]
 [connection signal="value_changed" from="GridContainer/AttackSpinBox" to="." method="_on_attack_spin_box_value_changed"]
 [connection signal="value_changed" from="GridContainer/HealthSpinBox" to="." method="_on_health_spin_box_value_changed"]
@@ -243,3 +247,5 @@ color = Color(0.8089983, 0.8089983, 0.8089982, 0.6666667)
 [connection signal="pressed" from="HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="leave" from="SpriteEditor" to="." method="_on_sprite_editor_leave"]
+[connection signal="confirmed" from="UnsavedChangesNotification" to="." method="_on_unsaved_changes_notification_confirmed"]
+[connection signal="custom_action" from="UnsavedChangesNotification" to="." method="_on_unsaved_changes_notification_custom_action"]

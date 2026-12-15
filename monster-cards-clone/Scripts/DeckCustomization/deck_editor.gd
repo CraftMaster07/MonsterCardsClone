@@ -22,7 +22,7 @@ func _ready():
 
 
 func _on_back_button_pressed() -> void:
-	leave.emit()
+	leave.emit.call_deferred()
 
 
 func load_cards():

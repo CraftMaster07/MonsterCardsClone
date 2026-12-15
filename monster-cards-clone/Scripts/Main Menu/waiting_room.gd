@@ -79,7 +79,7 @@ func _on_start_button_pressed() -> void:
 
 
 func _on_leave_button_pressed() -> void:
-	leave.emit()
+	leave.emit.call_deferred()
 
 
 func allow_starting_game() -> void:

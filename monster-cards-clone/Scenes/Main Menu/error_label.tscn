@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bff2unulh83ot"]
 
-[ext_resource type="Script" uid="uid://di3e4rtgfar6m" path="res://Scenes/Main Menu/error_label.gd" id="1_0hg1u"]
+[ext_resource type="Script" uid="uid://di3e4rtgfar6m" path="res://Scripts/Main Menu/error_label.gd" id="1_0hg1u"]
 [ext_resource type="AudioStream" uid="uid://k5uo00wwllcs" path="res://Assets/Audio/Sounds/sfx_wrong.mp3" id="2_2lisx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xnqjp"]

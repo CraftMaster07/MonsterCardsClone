@@ -27,12 +27,18 @@ enum RAIRTY {
 
 @export var sprite_editor: SpriteEditor
 
+@export var unsaved_changes_notification: UnsavedChangesNotification
+
+const DIALOG_ACTIONS: Dictionary[String, String] = unsaved_changes_notification.DIALOG_ACTIONS
+
 var _current_effects: Array = []
 var _current_targets: Array = []
 var _current_triggers: Array = []
 
 var last_target: int = -1
 var last_trigger: Trigger = null
+
+var is_unsaved: bool = false
 
 signal leave()
 
@@ -46,6 +52,7 @@ func _ready() -> void:
 	fill_options()
 
 	_on_ability_toggle_button_toggled(false)
+	is_unsaved = false
 
 
 static func calculate_cost(health: float, attack: float, trigger_mult: float = 0.0, effect_mult: float = 0.0, target_mult: float = 0.0) -> int:
@@ -98,7 +105,20 @@ static func calculate_rairty(cost: int, has_ability: bool) -> RAIRTY:
 
 
 func _on_back_button_pressed() -> void:
-	leave.emit()
+	if not is_unsaved:
+		leave.emit.call_deferred()
+	else:
+		if is_name_line_edit_empty():
+			generate_card_name()
+
+		unsaved_changes_notification.set_card_name(editor_card.get_card_name())
+		unsaved_changes_notification.show()
+
+
+func generate_card_name():
+	var new_name: String = "NewCard#" + str(randi_range(0, 10000))
+	name_line_edit.text = new_name
+	_on_name_line_edit_text_changed(new_name)
 
 
 func _on_health_spin_box_value_changed(value: int) -> void:
@@ -111,16 +131,26 @@ func _on_attack_spin_box_value_changed(value: int) -> void:
 	update_cost()
 
 
+func is_name_line_edit_empty() -> bool:
+	return len(name_line_edit.text.strip_edges()) < 1
+
+
 func _on_save_button_pressed() -> void:
-	if len(name_line_edit.text.strip_edges()) < 1:
+	if is_name_line_edit_empty():
 		error_label.activate("Enter a name")
 	else:
-		editor_card.save()
+		save_card()
+
+
+func save_card():
+	editor_card.save()
+	is_unsaved = false
 
 
 func _on_name_line_edit_text_changed(new_text: String) -> void:
 	editor_card.set_card_name(new_text)
 	error_label.deactivate()
+	is_unsaved = true
 
 
 func _on_open_folder_button_pressed() -> void:
@@ -160,6 +190,7 @@ func _on_card_file_selected(status: bool, selected_paths: PackedStringArray, _se
 func load_card(path: String):
 	editor_card.load(path)
 	update_values_from_loaded_card()
+	is_unsaved = false
 
 
 func update_values_from_loaded_card():
@@ -184,6 +215,7 @@ func update_cost():
 
 func update_rairty():
 	editor_card.set_rairty(calculate_rairty(cost_label.text.to_int(), editor_card.has_ability()))
+	is_unsaved = true
 
 
 func fill_options():
@@ -343,3 +375,13 @@ func _on_sprite_editor_button_pressed() -> void:
 
 func _on_sprite_editor_leave() -> void:
 	sprite_editor.visible = false
+
+
+func _on_unsaved_changes_notification_confirmed() -> void:
+	save_card()
+	leave.emit.call_deferred()
+
+
+func _on_unsaved_changes_notification_custom_action(action: StringName) -> void:
+	if action == DIALOG_ACTIONS["DISCARD"]:
+		leave.emit.call_deferred()

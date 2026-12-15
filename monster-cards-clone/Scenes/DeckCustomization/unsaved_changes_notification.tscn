@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://wdy1hg7v5jk8"]
+
+[ext_resource type="Script" uid="uid://b54uoncn82p7e" path="res://Scripts/DeckCustomization/unsaved_changes_notification.gd" id="1_563ml"]
+
+[node name="UnsavedChangesNotification" type="AcceptDialog" unique_id=2049037223]
+oversampling_override = 1.0
+title = "Unsaved Changes"
+initial_position = 2
+size = Vector2i(379, 132)
+unresizable = true
+ok_button_text = "Save"
+dialog_text = "Do you want to save changes to: \"<CARD_NAME>\" before exiting?"
+dialog_autowrap = true
+script = ExtResource("1_563ml")

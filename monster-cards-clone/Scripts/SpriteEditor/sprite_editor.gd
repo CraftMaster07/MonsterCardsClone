@@ -140,4 +140,4 @@ func set_current_card_path(path: String):
 
 
 func _on_back_button_pressed() -> void:
-	leave.emit()
+	leave.emit.call_deferred()
