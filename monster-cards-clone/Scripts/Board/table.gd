@@ -22,7 +22,6 @@ func draw_table() -> void:
 
 func set_radius(new_radius: float):
 	size = Vector2(new_radius * 2, new_radius * 2)
-	global_position -= size / 2
 	pivot_offset = size / 2
 	radius = new_radius
 	draw_table()

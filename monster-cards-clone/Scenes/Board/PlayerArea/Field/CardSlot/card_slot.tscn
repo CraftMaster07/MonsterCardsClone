@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct317gmjddic1"]
 
-[ext_resource type="Script" uid="uid://b5r3jibev8gde" path="res://Scripts/Board/Field/CardSlot/card_slot.gd" id="1_srpfp"]
+[ext_resource type="Script" uid="uid://b5r3jibev8gde" path="res://Scripts/Board/PlayerArea/Field/CardSlot/card_slot.gd" id="1_srpfp"]
 
 [node name="CardSlot" type="Control" unique_id=1241227526 node_paths=PackedStringArray("color_rect")]
 layout_mode = 3

@@ -6,7 +6,6 @@
 [ext_resource type="FontFile" uid="uid://b13kiadbfhetg" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="4_ntc3j"]
 [ext_resource type="Texture2D" uid="uid://c0h7n7l8mahps" path="res://Assets/Sprites/BaseCard/card_background.png" id="5_dmli3"]
 
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18hjt"]
 content_margin_left = 5.0
 content_margin_top = 5.0
