@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://col4jt1eucebm"
-path="res://.godot/imported/wood_tile-2x.png-67e9d886d39e2ca898e92b86e4b4fa4d.ctex"
+path="res://.godot/imported/wood_tile-2x.png-1cda1bf591277bfeabd1ddcfe786e8c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/wood_tile-2x.png"
-dest_files=["res://.godot/imported/wood_tile-2x.png-67e9d886d39e2ca898e92b86e4b4fa4d.ctex"]
+source_file="res://Assets/Sprites/Tiles/wood_tile-2x.png"
+dest_files=["res://.godot/imported/wood_tile-2x.png-1cda1bf591277bfeabd1ddcfe786e8c8.ctex"]
 
 [params]
 

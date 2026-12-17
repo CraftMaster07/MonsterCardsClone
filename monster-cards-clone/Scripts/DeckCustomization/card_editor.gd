@@ -302,7 +302,7 @@ func update_triggers_from_effect(effect: Effect):
 
 
 func update_editor_card_ability():
-	editor_card.set_effect(_current_effects[effect_dropdown.get_selected_id()])
+	editor_card.set_effect(_current_effects[effect_dropdown.get_selected_id()], false)
 
 	editor_card.set_trigger(_current_triggers[trigger_dropdown.get_selected_id()])
 	update_cost()
@@ -370,10 +370,18 @@ func _on_serialize_button_pressed() -> void:
 
 
 func _on_sprite_editor_button_pressed() -> void:
+	sprite_editor.set_display_image(editor_card.get_serialized_sprite())
 	sprite_editor.visible = true
 
 
 func _on_sprite_editor_leave() -> void:
+	var new_serialized_sprite: Dictionary = sprite_editor.get_serialized_sprite()
+
+	if not are_dictionaries_identical(new_serialized_sprite, editor_card.get_serialized_sprite()):
+		print("new: ", hash(new_serialized_sprite), "\nold: ", hash(editor_card.get_serialized_sprite()))
+		is_unsaved = true
+
+	editor_card.save_sprite(new_serialized_sprite)
 	sprite_editor.visible = false
 
 
@@ -385,3 +393,19 @@ func _on_unsaved_changes_notification_confirmed() -> void:
 func _on_unsaved_changes_notification_custom_action(action: StringName) -> void:
 	if action == DIALOG_ACTIONS["DISCARD"]:
 		leave.emit.call_deferred()
+
+
+# this function can be moved to a better place
+static func are_dictionaries_identical(dict1: Dictionary, dict2: Dictionary) -> bool:
+	# This func is NOT recursive
+	if len(dict1) != len(dict2):
+		return false
+
+	for key in dict1.keys():
+		if not dict2.get(key):
+			return false
+		
+		if dict1[key] != dict2[key]:
+			return false
+	
+	return true

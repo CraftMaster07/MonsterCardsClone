@@ -99,9 +99,7 @@ func show_ability_signature(has_ability: bool) -> void:
 
 
 func update_sprite(sprite_hash: String) -> void:
-	if sprite_hash == saved_sprite_hash:
-		return
-	
+	if sprite_hash == saved_sprite_hash: return
 	force_update_sprite(sprite_hash)
 
 

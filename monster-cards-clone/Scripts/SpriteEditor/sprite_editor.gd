@@ -122,9 +122,13 @@ func load_image(path: String):
 	# if it's a card file it's much better.'
 	var temp_card_file = CardFile.new()
 	temp_card_file.load(path)
-	drawing_area.load_serialized_sprite(temp_card_file.get_serialized_sprite())
+	set_display_image(temp_card_file.get_serialized_sprite())
 
 	set_current_card_path(path)
+
+
+func set_display_image(serialized_sprite) -> void:
+	drawing_area.load_serialized_sprite(serialized_sprite)
 
 
 func _on_quick_save_button_pressed() -> void:
@@ -134,10 +138,14 @@ func _on_quick_save_button_pressed() -> void:
 		save_image(currnet_card_path)
 
 
-func set_current_card_path(path: String):
+func set_current_card_path(path: String) -> void:
 	currnet_card_path = path
 	current_path_label.text = "Current Card: " + path
 
 
 func _on_back_button_pressed() -> void:
 	leave.emit.call_deferred()
+
+
+func get_serialized_sprite() -> Dictionary:
+	return drawing_area.get_serialized_sprite()

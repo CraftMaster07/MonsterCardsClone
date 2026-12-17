@@ -58,5 +58,5 @@ func set_volumes(master_volume, sfx_volume, music_volume):
 	set_music_volume(music_volume)
 
 
-func get_should_create_example_pack():
+func get_should_create_example_pack() -> bool:
 	return save_game.should_create_example_pack

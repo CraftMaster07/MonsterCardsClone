@@ -33,11 +33,15 @@ sprite_editor = NodePath("SpriteEditor")
 unsaved_changes_notification = NodePath("UnsavedChangesNotification")
 
 [node name="SpriteEditorButton" type="TextureButton" parent="." unique_id=1473915221]
+custom_minimum_size = Vector2(180, 146)
 layout_mode = 1
-offset_left = 777.0
-offset_top = 242.0
-offset_right = 961.0
-offset_bottom = 389.0
+anchors_preset = -1
+anchor_left = 0.826
+anchor_top = 0.5
+anchor_right = 0.826
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
 texture_normal = ExtResource("3_otiny")
 ignore_texture_size = true
 stretch_mode = 5

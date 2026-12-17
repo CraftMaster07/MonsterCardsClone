@@ -63,6 +63,8 @@ func deserialize(data: Dictionary):
 
 	if data.has("serialized_sprite") and data["serialized_sprite"] != {}:
 		serialized_sprite = data["serialized_sprite"]
+	else:
+		serialized_sprite = {}
 
 	if data.has("ability") and data["ability"] != {}:
 		ensure_ability_exists()

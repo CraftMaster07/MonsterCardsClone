@@ -117,9 +117,11 @@ func deserialize(data: Dictionary) -> void:
 	update_display()
 
 
-func set_effect(effect: Effect) -> void:
+func set_effect(effect: Effect, should_update_display: bool = true) -> void:
 	card_file.set_effect(effect)
-	update_display()
+	
+	if should_update_display:
+		update_display()
 
 
 func set_trigger(trigger: Trigger) -> void:
@@ -164,3 +166,12 @@ func _on_card_front_gui_input(event: InputEvent) -> void:
 
 func set_rairty(rairty: CardEditor.RAIRTY) -> void:
 	card_front.set_rairty(rairty)
+
+
+func save_sprite(serialized_sprite: Dictionary) -> void:
+	card_file.set_serialized_sprite(serialized_sprite)
+	set_display_sprite(serialized_sprite)
+
+
+func get_serialized_sprite() -> Dictionary:
+	return card_file.get_serialized_sprite()
