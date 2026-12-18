@@ -378,7 +378,6 @@ func _on_sprite_editor_leave() -> void:
 	var new_serialized_sprite: Dictionary = sprite_editor.get_serialized_sprite()
 
 	if not are_dictionaries_identical(new_serialized_sprite, editor_card.get_serialized_sprite()):
-		print("new: ", hash(new_serialized_sprite), "\nold: ", hash(editor_card.get_serialized_sprite()))
 		is_unsaved = true
 
 	editor_card.save_sprite(new_serialized_sprite)
