@@ -234,7 +234,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.8089983, 0.8089983, 0.8089982, 0.6666667)
+color = Color(0, 0, 0, 0.4)
 
 [node name="UnsavedChangesNotification" parent="." unique_id=2049037223 instance=ExtResource("7_4y2q0")]
 
