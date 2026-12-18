@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ctku11dgwh5at" path="res://Scripts/Board/board.gd" id="1_xiot5"]
 [ext_resource type="Theme" uid="uid://f2a4ylwdbwtx" path="res://Assets/Styles/main_theme.tres" id="2_63xfs"]
-[ext_resource type="Texture2D" uid="uid://btk3h5n0alb8n" path="res://Assets/Sprites/Tiles/wooden_2_-2x.png" id="3_783r4"]
+[ext_resource type="Texture2D" uid="uid://beajyf71r4jld" path="res://Assets/Sprites/Tiles/wooden_2_-2x.png" id="3_783r4"]
 [ext_resource type="PackedScene" uid="uid://dgtx0qw3qwnw3" path="res://Scenes/Players/your_player.tscn" id="3_me64r"]
 [ext_resource type="Script" uid="uid://4wekwqlpwfc0" path="res://Scripts/Board/table.gd" id="3_qlllu"]
 [ext_resource type="Texture2D" uid="uid://cjn63si50nhet" path="res://Assets/icon.svg" id="4_cp8jt"]
@@ -107,11 +107,14 @@ animated_rotation = SubResource("Resource_xqaal")
 table_texture = NodePath("TableTexture")
 
 [node name="TextureRect" type="TextureRect" parent="Table" unique_id=1166949015]
-layout_mode = 0
-offset_left = -1000.0
-offset_top = -900.0
-offset_right = 1000.0
-offset_bottom = 700.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.0
+anchor_top = -2.0
+anchor_right = 2.0
+anchor_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 3
 texture = ExtResource("3_783r4")
 stretch_mode = 1
@@ -124,10 +127,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_cv4jv")
