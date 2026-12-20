@@ -54,7 +54,7 @@ metadata/_custom_type_script = "uid://hvpfm3s0svah"
 font = ExtResource("12_xqaal")
 font_color = Color(0.29998645, 0.71706825, 1.5263317, 1)
 
-[node name="Board" type="Control" unique_id=65642768 node_paths=PackedStringArray("table", "player_area_spawner_pivot", "turn_pointer", "next_player_button", "prev_player_button", "end_turn_button", "current_player_label", "round_number_label", "card_details", "win_screen", "round_manager", "player_manager", "callback_manager")]
+[node name="Board" type="Control" unique_id=65642768 node_paths=PackedStringArray("table", "arrow", "player_area_spawner_pivot", "turn_pointer", "next_player_button", "prev_player_button", "end_turn_button", "current_player_label", "round_number_label", "card_details", "win_screen", "round_manager", "player_manager", "callback_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,6 +64,7 @@ grow_vertical = 2
 theme = ExtResource("2_63xfs")
 script = ExtResource("1_xiot5")
 table = NodePath("Table")
+arrow = NodePath("Table/TurnPointer/Arrow")
 player_area_spawner_pivot = NodePath("Table/PlayerAreaSpawnerPivot")
 turn_pointer = NodePath("Table/TurnPointer")
 next_player_button = NodePath("UI/MovePlayerButtons/NextPlayerButton")
@@ -106,7 +107,7 @@ script = ExtResource("3_qlllu")
 animated_rotation = SubResource("Resource_xqaal")
 table_texture = NodePath("TableTexture")
 
-[node name="TextureRect" type="TextureRect" parent="Table" unique_id=1166949015]
+[node name="BackgroundTexture" type="TextureRect" parent="Table" unique_id=1166949015]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -2.0
@@ -177,11 +178,22 @@ script = ExtResource("9_a1ark")
 animated_rotation = SubResource("Resource_rt3kt")
 metadata/_custom_type_script = "uid://b5m01jmgufvky"
 
-[node name="Sprite2D" type="Sprite2D" parent="Table/TurnPointer" unique_id=445702385]
-position = Vector2(0, 50)
-rotation = 3.1415927
-scale = Vector2(0.735, 0.2)
+[node name="Arrow" type="TextureRect" parent="Table/TurnPointer" unique_id=2042990748]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.0
+offset_top = -237.0
+offset_right = 47.0
+offset_bottom = 237.0
+grow_horizontal = 2
+scale = Vector2(0.7, 0.2)
+pivot_offset = Vector2(47, 287)
 texture = ExtResource("10_rt3kt")
+flip_v = true
 
 [node name="UI" type="Control" parent="." unique_id=224199160]
 layout_mode = 1

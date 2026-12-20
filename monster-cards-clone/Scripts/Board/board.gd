@@ -8,6 +8,7 @@ extends Control
 @onready var sfx_wrong: AudioStreamPlayer = $sfx_wrong
 
 @export var table: Table
+@export var arrow: TextureRect
 @export var player_area_spawner_pivot: ObjectPivot
 @export var turn_pointer: ObjectPivot
 
@@ -39,6 +40,7 @@ const MIN_TABLE_RADIUS: float = 250.0
 const ADDITIONAL_RADIUS_PER_PLAYER: float = 90
 const CAMERA_ADDITIONAL_RADIUS: float = -65
 const PLAYER_AREA_SPAWNER_ADDITIONAL_RADIUS: float = -90.0
+const FIELD_HEIGHT_WITH_OFFSET = 140 + 20
 
 const INITIAL_HAND_CARD_COUNT: int = 3
 const INITIAL_DECK_CARD_COUNT: int = 5 + INITIAL_HAND_CARD_COUNT
@@ -159,6 +161,7 @@ func calculate_table_radius(players_count: int) -> float:
 func set_radii(radius: float):
 	table.global_position.y -= radius + CAMERA_ADDITIONAL_RADIUS
 	table.set_radius(radius)
+	arrow.size.y = (radius - FIELD_HEIGHT_WITH_OFFSET) * 5 
 	player_area_spawner_pivot.set_radius(radius + PLAYER_AREA_SPAWNER_ADDITIONAL_RADIUS)
 
 
