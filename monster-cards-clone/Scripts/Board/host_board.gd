@@ -90,9 +90,11 @@ func combat(attacker_id: int, attacked_id: int):
 	var attacker_field := attacker.get_field()
 	var attacked_field := attacked.get_field()
 
-	for i in range(attacker_field.get_slot_count()):
+	var card_slot_count = attacker_field.get_slot_count()
+
+	for i in range(card_slot_count):
 		var attacker_card = attacker_field.get_card(i)
-		var attacked_card = attacked_field.get_card(i)
+		var attacked_card = attacked_field.get_card((card_slot_count - 1) - i)
 
 		if not attacker_card:
 			continue
