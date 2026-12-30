@@ -16,3 +16,6 @@ mono_crash.*.json
 .vscode/
 .vscode/*
 .pycache/
+
+# bruh
+CraftsPlayground/

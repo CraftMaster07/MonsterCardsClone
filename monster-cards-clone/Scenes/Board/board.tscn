@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://4wekwqlpwfc0" path="res://Scripts/Board/table.gd" id="3_qlllu"]
 [ext_resource type="Texture2D" uid="uid://cjn63si50nhet" path="res://Assets/icon.svg" id="4_cp8jt"]
 [ext_resource type="PackedScene" uid="uid://c1qkabu180wpv" path="res://Scenes/Players/enemy_player.tscn" id="4_gti8d"]
-[ext_resource type="Texture2D" uid="uid://cvki7f4h1tpf7" path="res://Assets/Sprites/Tiles/Party_Floor_.png" id="4_wvqeh"]
 [ext_resource type="PackedScene" uid="uid://if4366cpnfs0" path="res://Scenes/Board/PlayerArea/enemy_player_area.tscn" id="6_a1ark"]
 [ext_resource type="Texture2D" uid="uid://col4jt1eucebm" path="res://Assets/Sprites/Tiles/wood_tile-2x.png" id="6_cv4jv"]
 [ext_resource type="Script" uid="uid://hvpfm3s0svah" path="res://Scripts/Board/Utils/animated_rotation.gd" id="6_s2gku"]
@@ -77,21 +76,6 @@ win_screen = NodePath("WinScreen")
 round_manager = NodePath("RoundManager")
 player_manager = NodePath("PlayerManager")
 callback_manager = NodePath("CallbackManager")
-
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=280196777]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2
-anchor_top = 0.2
-anchor_right = 0.8
-anchor_bottom = 0.8
-offset_bottom = 3.0517578e-05
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 3.0
-texture = ExtResource("4_wvqeh")
 
 [node name="Table" type="Control" parent="." unique_id=915297040 node_paths=PackedStringArray("table_texture")]
 layout_mode = 1
