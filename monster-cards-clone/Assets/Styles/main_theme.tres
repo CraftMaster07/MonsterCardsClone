@@ -2,12 +2,21 @@
 
 [ext_resource type="StyleBox" uid="uid://c1ifrx2wpuyay" path="res://Assets/Styles/style_box_flat_theme.tres" id="1_0hbpg"]
 [ext_resource type="FontFile" uid="uid://b13kiadbfhetg" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="1_iw1ms"]
+[ext_resource type="Texture2D" uid="uid://bty3jagp0djl7" path="res://Assets/Sprites/Buttons/wooden_Button_.png" id="1_swi0c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g43se"]
+texture = ExtResource("1_swi0c")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(4, 4, 92, 30)
 
 [resource]
 default_base_scale = 1.5
 default_font = ExtResource("1_iw1ms")
 default_font_size = 20
 Button/constants/h_separation = 0
-Button/styles/normal = ExtResource("1_0hbpg")
+Button/styles/normal = SubResource("StyleBoxTexture_g43se")
 HSlider/styles/slider = ExtResource("1_0hbpg")
 LineEdit/styles/normal = ExtResource("1_0hbpg")
