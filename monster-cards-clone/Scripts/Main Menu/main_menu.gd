@@ -29,6 +29,8 @@ func _ready() -> void:
 	if selected_deck_path and ResourceLoader.exists(selected_deck_path):
 		select_deck(selected_deck_path)
 	
+	ip_line_edit.text = "127.0.0.1"
+	
 
 
 func reinitialize() -> void:

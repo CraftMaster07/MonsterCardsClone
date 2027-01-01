@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://b13kiadbfhetg" path="res://Assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bxc7py0b1ykhx" path="res://Scripts/Main Menu/main_menu.gd" id="1_48xlc"]
-[ext_resource type="Texture2D" uid="uid://by1faabmsvbtf" path="res://Assets/Sprites/Card_Home_Screen_.png" id="3_fffpw"]
+[ext_resource type="Texture2D" uid="uid://c5h6hoo3bsya2" path="res://Assets/Sprites/Card_Home_Screen2.png" id="3_fffpw"]
 [ext_resource type="AudioStream" uid="uid://dit1tvyol83cj" path="res://Assets/Audio/Music/mus_testing.mp3" id="4_y0aff"]
 [ext_resource type="Theme" uid="uid://f2a4ylwdbwtx" path="res://Assets/Styles/main_theme.tres" id="5_46knf"]
 [ext_resource type="Script" uid="uid://cymjd08n87esp" path="res://Scripts/Main Menu/delete_sprite_cache_button.gd" id="5_57ted"]
@@ -29,7 +29,7 @@ join_menu = NodePath("UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinC
 name_line_edit = NodePath("UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer/NameLineEdit")
 ip_line_edit = NodePath("UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer/JoinMenu/IPLineEdit")
 join_status_label = NodePath("UI/PlayMenuContainer/JoinStatusLabel")
-select_deck_label = NodePath("UI/PlayMenuContainer/SelectedDeckLabel")
+select_deck_label = NodePath("UI/PlayMenuContainer/VBoxContainer2/SelectedDeckLabel")
 more_options_label = NodePath("UI/SettingsMenuContainer/MoreOptions/MoreOptionsLabel")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1065915953]
@@ -49,6 +49,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PlayButton" type="Button" parent="UI" unique_id=692011457]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.38
+anchor_right = 0.5
+anchor_bottom = 0.38
+offset_left = -76.5
+offset_top = -21.0
+offset_right = 76.5
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+text = "PLAY"
+
+[node name="Control" type="Control" parent="UI" unique_id=1181524034]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.5
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_left = 0.3999977
+offset_right = 0.4000244
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IdkButton" type="Button" parent="UI/Control" unique_id=1547690900]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_right = 153.0
+grow_vertical = 0
+size_flags_horizontal = 3
+text = "IDK"
+
+[node name="DeckButton" type="Button" parent="UI/Control" unique_id=2040224909]
+layout_mode = 1
+offset_right = 153.0
+offset_bottom = 42.0
+size_flags_horizontal = 3
+text = "DECK"
+
+[node name="SettingsButton" type="Button" parent="UI/Control" unique_id=1117987217]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -153.0
+offset_bottom = 42.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 0
+text = "OPTIONS"
+
+[node name="QuitButton" type="Button" parent="UI/Control" unique_id=324794968]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -153.0
+offset_top = -42.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 3
+text = "QUIT"
+
 [node name="Title" type="Label" parent="UI" unique_id=437561456]
 layout_mode = 1
 anchors_preset = -1
@@ -56,21 +128,24 @@ anchor_left = 0.5
 anchor_top = 0.05
 anchor_right = 0.5
 anchor_bottom = 0.05
-offset_left = -283.5
-offset_right = 283.5
-offset_bottom = 45.0
+offset_left = -278.0
+offset_top = 46.6
+offset_right = 289.0
+offset_bottom = 160.6
 grow_horizontal = 2
+theme_override_constants/line_spacing = -18
 theme_override_fonts/font = ExtResource("1_28flt")
-theme_override_font_sizes/font_size = 51
-text = "Clash of Cards"
+theme_override_font_sizes/font_size = 40
+text = "Cards Vs.
+Cards"
 horizontal_alignment = 1
 
 [node name="PlayMenuContainer" type="Control" parent="UI" unique_id=1586319274]
 layout_mode = 1
 anchor_left = 0.3
-anchor_top = 0.2
+anchor_top = 0.477
 anchor_right = 0.7
-anchor_bottom = 0.8
+anchor_bottom = 0.969
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -129,6 +204,7 @@ placeholder_text = "Name"
 max_length = 40
 
 [node name="HostMenu" type="VBoxContainer" parent="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer" unique_id=1658650857]
+visible = false
 layout_mode = 2
 size_flags_vertical = 0
 
@@ -139,7 +215,6 @@ size_flags_horizontal = 4
 text = "Start"
 
 [node name="JoinMenu" type="VBoxContainer" parent="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer" unique_id=1489294916]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -159,41 +234,38 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Start"
 
-[node name="SelectDeckButton" type="Button" parent="UI/PlayMenuContainer" unique_id=175560937]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.729
-anchor_right = 0.5
-anchor_bottom = 0.805
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-text = "Select Deck"
-
-[node name="SelectedDeckLabel" type="Label" parent="UI/PlayMenuContainer" unique_id=2036135349]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/PlayMenuContainer" unique_id=2032680315]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -230.0
-offset_top = -18.0
-offset_right = 230.0
+offset_left = -76.5
+offset_top = -64.0
+offset_right = 76.5
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="SelectedDeckLabel" type="Label" parent="UI/PlayMenuContainer/VBoxContainer2" unique_id=2036135349]
+layout_mode = 2
 horizontal_alignment = 1
+
+[node name="SelectDeckButton" type="Button" parent="UI/PlayMenuContainer/VBoxContainer2" unique_id=175560937]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Select Deck"
 
 [node name="SettingsMenuContainer" type="MarginContainer" parent="UI" unique_id=1057504405]
 visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
-anchor_top = 0.4
+anchor_top = 0.609
 anchor_right = 0.7
-anchor_bottom = 0.75
+anchor_bottom = 0.935
 
 [node name="VolumeSettingsContainer" type="VBoxContainer" parent="UI/SettingsMenuContainer" unique_id=1456166459]
 layout_mode = 2
@@ -235,18 +307,16 @@ horizontal_alignment = 1
 [node name="DeckMenuContainer" type="HBoxContainer" parent="UI" unique_id=1112407547]
 visible = false
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.71
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -441.0
-offset_top = -92.5
-offset_right = 441.0
-offset_bottom = 92.5
+anchor_bottom = 0.71
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 100
+scale = Vector2(0.9, 0.9)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 60
 alignment = 1
 
 [node name="CardEditorButton" type="TextureButton" parent="UI/DeckMenuContainer" unique_id=1098671441]
@@ -264,62 +334,24 @@ layout_mode = 2
 texture_normal = ExtResource("9_hg5pd")
 script = ExtResource("7_57ted")
 
-[node name="Menu Buttons" type="HBoxContainer" parent="UI" unique_id=1828789807]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_top = 1.0
-anchor_right = 0.9
-anchor_bottom = 1.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 39
-
-[node name="IdkButton" type="Button" parent="UI/Menu Buttons" unique_id=1547690900]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "IDK"
-
-[node name="DeckButton" type="Button" parent="UI/Menu Buttons" unique_id=2040224909]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "DECK"
-
-[node name="PlayButton" type="Button" parent="UI/Menu Buttons" unique_id=692011457]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "PLAY"
-
-[node name="SettingsButton" type="Button" parent="UI/Menu Buttons" unique_id=1117987217]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/h_separation = 0
-text = "OPTIONS"
-
-[node name="QuitButton" type="Button" parent="UI/Menu Buttons" unique_id=324794968]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "QUIT"
-
 [node name="mus_menu" type="AudioStreamPlayer" parent="." unique_id=1613754843]
 stream = ExtResource("4_y0aff")
 volume_db = -14.0
 autoplay = true
 bus = &"Music"
 
+[connection signal="pressed" from="UI/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/Control/IdkButton" to="." method="_on_idk_button_pressed"]
+[connection signal="pressed" from="UI/Control/DeckButton" to="." method="_on_deck_button_pressed"]
+[connection signal="pressed" from="UI/Control/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UI/Control/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="text_changed" from="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer/NameLineEdit" to="." method="_on_name_line_edit_text_changed"]
 [connection signal="pressed" from="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer/HostMenu/HostStartButton" to="." method="_on_host_start_button_pressed"]
 [connection signal="pressed" from="UI/PlayMenuContainer/VBoxContainer/HBoxContainer/HostJoinContainer/JoinMenu/JoinStartButton" to="." method="_on_join_start_button_pressed"]
-[connection signal="pressed" from="UI/PlayMenuContainer/SelectDeckButton" to="." method="_on_select_deck_button_pressed"]
+[connection signal="pressed" from="UI/PlayMenuContainer/VBoxContainer2/SelectDeckButton" to="." method="_on_select_deck_button_pressed"]
 [connection signal="pressed" from="UI/SettingsMenuContainer/MoreOptions/DeleteSpriteCacheButton" to="UI/SettingsMenuContainer/MoreOptions/DeleteSpriteCacheButton" method="_on_pressed"]
 [connection signal="pressed" from="UI/DeckMenuContainer/CardEditorButton" to="." method="_on_card_editor_button_pressed"]
 [connection signal="pressed" from="UI/DeckMenuContainer/DeckEditorButton" to="." method="_on_deck_editor_button_pressed"]
 [connection signal="pressed" from="UI/DeckMenuContainer/SpriteEditorButton" to="." method="_on_sprite_editor_button_pressed"]
-[connection signal="pressed" from="UI/Menu Buttons/IdkButton" to="." method="_on_idk_button_pressed"]
-[connection signal="pressed" from="UI/Menu Buttons/DeckButton" to="." method="_on_deck_button_pressed"]
-[connection signal="pressed" from="UI/Menu Buttons/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UI/Menu Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="UI/Menu Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
